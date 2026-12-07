@@ -1,19 +1,10 @@
-# 8 agents IA pour une petite boîte : les fiches de poste à copier
+# 8 fiches de poste à copier pour agents IA
 
-Chaque fiche est un texte complet à coller dans Claude. Ajoute tes informations dessous, puis relis la réponse. L'agent prépare, toi tu décides.
+Retire les noms, adresses et numéros avant de coller un document. Si la fiche en a besoin, mets un repère à la place (« Client A », « Facture 1 »), puis remets les vrais dans le résultat.
 
-**Retire les noms, adresses et numéros avant de coller un document.** Si une fiche demande un nom ou un numéro, écris un repère, par exemple « Client A », et remets le vrai après.
+L'agent prépare. Toi, tu relis et tu décides.
 
-Les exemples sont fictifs. Les réponses sont celles que Claude a données pendant nos tests. La tienne sera différente : vérifie-la avant de t'en servir.
-
-1. [Relances de factures en retard](#1-relances-de-factures-en-retard)
-2. [Tri des e-mails entrants](#2-tri-des-e-mails-entrants)
-3. [Réponse à un avis client](#3-réponse-à-un-avis-client)
-4. [Mise au propre d'un devis](#4-mise-au-propre-dun-devis)
-5. [Compte rendu de réunion](#5-compte-rendu-de-réunion)
-6. [Extraction des infos d'une facture](#6-extraction-des-infos-dune-facture)
-7. [Préparation de rendez-vous](#7-préparation-de-rendez-vous)
-8. [Support de niveau 1 (FAQ)](#8-support-de-niveau-1-faq)
+Chaque fiche : le texte complet à coller dans Claude, puis un exemple de test avec des données fictives.
 
 ## 1. Relances de factures en retard
 
@@ -34,13 +25,13 @@ Format : trois blocs titrés « Relance 1 », « Relance 2 », « Relance 3 ». 
 Interdits : envoyer quoi que ce soit ; inventer une donnée absente.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Date du jour : 7 décembre 2026. Numéro de facture : 0042. Date d'échéance : 1er décembre 2026. Nom du client : Atelier Exemple. Montant TTC : 1 200 €. Expéditeur : Sophie Test, comptabilité fictive.
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 ## Relance 1
@@ -78,8 +69,6 @@ Cordialement,
 Sophie Test, comptabilité
 ```
 
-Avant d'envoyer la relance 2 ou 3, redonne la date du jour à Claude : le nombre de jours de retard change.
-
 ## 2. Tri des e-mails entrants
 
 Prompt à coller :
@@ -99,7 +88,7 @@ Format : un tableau à trois colonnes : objet | catégorie | raison.
 Interdits : répondre, supprimer, archiver, envoyer. Ne modifie aucun mail.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Mails :
@@ -110,7 +99,7 @@ Mails :
 5. Objet : « Félicitations » — De : [adresse fictive] — Extrait : « Bravo pour le lancement ! »
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 | objet | catégorie | raison |
@@ -141,13 +130,13 @@ Format : 3 à 5 phrases, en vouvoyant le client.
 Interdits : promettre une remise, un geste commercial, un délai non fourni. Ne cite aucun nom de client. Si l'avis signale un fait grave, écris « [à signaler à la direction] » au lieu de répondre.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Note : 2 sur 5. Avis : « Livraison en retard de trois jours, personne ne m'a prévenu. » Entreprise : Boutique Exemple. Activité : vente d'articles de bureau.
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 Merci pour votre retour, et nous vous prions d'excuser ce retard de livraison de trois jours. Vous avez raison de regretter de ne pas avoir été informé de ce délai, et nous prenons note de votre remarque sur le suivi des commandes. Nous vous invitons à nous contacter directement afin que nous puissions revenir vers vous au sujet de votre commande.
@@ -172,13 +161,13 @@ Format : en-tête (entreprise, client, date), tableau, puis les trois totaux.
 Interdits : modifier un prix donné ; ajouter une prestation absente de la liste.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Entreprise : Atelier Exemple. Client : Client Test. Date : 7 décembre 2026. Taux de TVA : 20 %. Prestations : (1) Audit de site, quantité 1, 400 € HT. (2) Formation, quantité 2, 250 € HT. (3) Maintenance mensuelle, quantité 3, prix non indiqué.
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 **Entreprise :** Atelier Exemple
@@ -215,13 +204,13 @@ Format : quatre titres (Décisions, Actions, Questions ouvertes, En attente), en
 Interdits : ajouter ce qui n'est pas dit ; désigner un responsable non nommé : écris « [à désigner] ».
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Transcription : « On valide la nouvelle page d'accueil, Julie met à jour la page d'accueil d'ici vendredi. Pour le budget, on attend la réponse du fournisseur, à voir la semaine prochaine. Marc doit relancer le client Exemple avant jeudi. Question ouverte : on garde le même prestataire pour l'hébergement ? »
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 ## Décisions
@@ -257,13 +246,13 @@ Format : une fiche clé : valeur, une ligne par champ.
 Interdits : corriger un montant ; deviner une valeur.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Texte de facture : Fournisseur : Papeterie Test. Facture n° FA-2026-118. Date : 3 décembre 2026. Échéance : 3 janvier 2027. Total HT : 300,00 €. TVA 20 % : 60,00 €. Total TTC : 380,00 €. IBAN : FR76 0000 0000 0000 0000 0000 000 (fictif).
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 Fournisseur : Papeterie Test
@@ -298,13 +287,13 @@ Format : une page, quatre titres : Contexte, Questions, À éviter, Sortie atten
 Interdits : inventer un chiffre, un nom, une date ; ajouter une information absente des notes.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 Contact fictif : Julien Test. Entreprise fictive : Société Exemple. Objet : premier échange sur un audit de processus. Notes : « Intéressé par la réduction des délais de facturation. Budget non communiqué. Rencontré au salon en novembre. »
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 ## Contexte
@@ -342,14 +331,14 @@ Format : une réponse courte, ou la phrase de transmission.
 Interdits : répondre hors FAQ ; promettre un délai ou un remboursement ; demander une donnée personnelle.
 ```
 
-Exemple fictif, entrée :
+Exemple (fictif, issu du test) — entrée :
 
 ```text
 FAQ : « Q : Comment changer mon mot de passe ? R : Depuis votre profil, onglet Sécurité. Q : Puis-je exporter mes factures ? R : Oui, au format PDF depuis la liste des factures. »
 Question du client : « Je veux changer mon mot de passe, comment je fais ? »
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 Depuis votre profil, onglet Sécurité, vous pouvez changer votre mot de passe.
@@ -357,14 +346,14 @@ Depuis votre profil, onglet Sécurité, vous pouvez changer votre mot de passe.
 Question FAQ utilisée : « Comment changer mon mot de passe ? »
 ```
 
-Deuxième exemple fictif, avec une question absente de la FAQ, entrée :
+Exemple quand la réponse n'est pas dans la FAQ — entrée :
 
 ```text
 FAQ : « Q : Comment changer mon mot de passe ? R : Depuis votre profil, onglet Sécurité. Q : Puis-je exporter mes factures ? R : Oui, au format PDF depuis la liste des factures. »
 Question du client : « Je veux être remboursé de ma commande, comment je fais ? »
 ```
 
-Réponse de Claude pendant le test :
+Sortie :
 
 ```text
 Je transmets à un membre de l'équipe.
