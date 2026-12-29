@@ -4,6 +4,27 @@ Codex skills maintained by IgnitionAI.
 
 ## Available Skills
 
+### [oneshot](oneshot/SKILL.md)
+
+Give `$oneshot` a change request. It runs these five skills in order.
+
+| Step | What it does |
+| --- | --- |
+| [`$analyze`](analyze/SKILL.md) | Inspects current behavior and defines measurable acceptance criteria without changing files. |
+| [`$plan`](plan/SKILL.md) | Turns the analysis into an implementation plan and opens a GitHub issue when needed and authorized. |
+| [`$implement`](implement/SKILL.md) | Applies the plan, runs tests and commits the changes on the current branch. |
+| [`$code-review`](code-review/SKILL.md) | Checks the diff against both repository standards and the original requirements. |
+| [`$verify`](verify/SKILL.md) | Collects evidence for each acceptance criterion and reports anything it could not verify. |
+
+If the workflow opens an issue, it closes it only after every criterion passes verification.
+
+```text
+$oneshot Fix the CSV export so it includes only filtered rows. Add a regression test for an empty result.
+```
+
+Use `$oneshot -a` or `$oneshot auto` to let the agent make reversible decisions without pausing.
+Irreversible actions and missing permissions still require your input.
+
 ### app-architect-brainstorm
 
 Collaborative application architecture design through Socratic brainstorming.
@@ -31,6 +52,15 @@ render inspection when available, while preserving existing design systems.
 See [the skill](design-with-references/SKILL.md).
 
 ## Installation
+
+Install `oneshot` and all five dependencies together. If you already have some of them, omit their names from `--path`.
+
+```bash
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo IgnitionAI/skills --path oneshot analyze plan implement code-review verify
+```
+
+To install the architecture skill:
 
 ```bash
 python /path/to/install-skill-from-github.py --repo IgnitionAI/skills --path app-architect-brainstorm
